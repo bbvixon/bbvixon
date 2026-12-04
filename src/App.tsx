@@ -961,6 +961,36 @@ function App() {
   useEffect(() => {
     if (window.location.hash === "#cms") return;
 
+    const sessionKey = "bbvixon-visitor-session";
+    let sessionId = window.sessionStorage.getItem(sessionKey);
+    if (!sessionId) {
+      sessionId = window.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      window.sessionStorage.setItem(sessionKey, sessionId);
+    }
+
+    let lastPath = "";
+    const recordVisit = () => {
+      if (window.location.hash === "#cms") return;
+      const path = `${window.location.pathname}${window.location.hash || "#home"}`;
+      if (path === lastPath) return;
+      lastPath = path;
+
+      void fetch("/api/visit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId, path, referrer: document.referrer }),
+        keepalive: true,
+      }).catch(() => undefined);
+    };
+
+    recordVisit();
+    window.addEventListener("hashchange", recordVisit);
+    return () => window.removeEventListener("hashchange", recordVisit);
+  }, []);
+
+  useEffect(() => {
+    if (window.location.hash === "#cms") return;
+
     const controller = new AbortController();
     Promise.all([
       fetch("/api/design-stories", { signal: controller.signal }).then(async (response) => {
