@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import type { DesignStory, DesignStorySection, PortfolioApp } from "./portfolioData";
 import { CmsAppsEditor } from "./CmsAppsEditor";
+import { CmsAnalytics } from "./CmsAnalytics";
 
 type CmsAdminProps = {
   defaultStories: DesignStory[];
@@ -149,6 +150,7 @@ export function CmsAdmin({ defaultStories, defaultApps }: CmsAdminProps) {
         </section>
       ) : (
         <>
+        <CmsAnalytics adminKey={adminKey} />
         <div className="cmsWorkspace">
           <aside className="cmsStoryList">
             <button type="button" className="cmsNewStory" onClick={addStory}>+ New story</button>

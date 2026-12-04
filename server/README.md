@@ -51,6 +51,7 @@ This creates:
 - `assistant_logs`
 - `design_stories`
 - `portfolio_apps`
+- `portfolio_visits`
 
 ## Design stories CMS
 
@@ -89,3 +90,14 @@ Required fields:
 Optional field:
 
 - `subject`
+
+## Visitor dashboard
+
+The public portfolio records privacy-conscious visit events through `POST /api/visit`.
+The server hashes the random browser-session identifier and stores the page, referrer host,
+device category, optional proxy-provided country code, and timestamp. It does not store a
+full IP address or raw user-agent string. Bots and repeated views of the same page within a
+30-minute bucket are ignored.
+
+After signing into `/#cms`, the private Visitor dashboard loads aggregated data from
+`GET /api/admin/analytics` using the existing `CMS_ADMIN_KEY`.

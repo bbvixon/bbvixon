@@ -55,3 +55,21 @@ create table if not exists portfolio_apps (
 
 create index if not exists portfolio_apps_publish_order_idx
   on portfolio_apps (published, sort_order, updated_at desc);
+
+create table if not exists portfolio_visits (
+  id bigserial primary key,
+  session_hash text not null,
+  path text not null,
+  referrer_host text,
+  device_type text not null default 'unknown',
+  country_code text,
+  visit_bucket timestamptz not null,
+  created_at timestamptz not null default now(),
+  unique (session_hash, path, visit_bucket)
+);
+
+create index if not exists portfolio_visits_created_at_idx
+  on portfolio_visits (created_at desc);
+
+create index if not exists portfolio_visits_path_idx
+  on portfolio_visits (path, created_at desc);
